@@ -1,3 +1,41 @@
+# 0.9.46-rc134 — the quote line Product Group picker stays on here when ERP-Core turns it off
+
+rc134 = rc133 + one file: ERP-Core's new-product Product Group switch, set. No field, column, setting, hook, layout,
+list key or data change.
+
+- **Why.** The owner's ruling of 2026-12-01: the Product Group picker on a new-product quote line is off in ERP-Core,
+  "since it benchdogs specfic fiedl", and on only with this package, through one approved switch. From ERP-Epicor
+  1.2.147 the picker (the dropdown under the product of a line with no catalog part, its chip, its red "pick one" badge
+  and the focus it takes) and the three refusals of a new product with no group (the line's own Save and the quote's
+  header Save in the browser, the line's before_save on the server, and Send to Estimation) all follow that switch,
+  and it is off unless a package sets it.
+- **The change.** `custom/Extension/modules/Products/Ext/Vardefs/_override_bd_product_group_picker.php` sets one key,
+  `erp_product_group_picker` = `true`, on the stock `Products.category_id` definition. ERP-Epicor reads it from the
+  line's field definitions; ERP-Core's two quote line fields read it from the module metadata Sugar serves the
+  browser. `_override`, so it merges after any fragment that defines the whole field. The stock field's other keys,
+  its column and its data are untouched, and so is the read-only Product Group column of the quote line grid (rc116).
+- **What a seller sees.** Nothing changes on a Bench tenant: with the switch set, ERP-Epicor 1.2.147 shows and asks
+  exactly what 1.2.146 did. On ERP-Epicor 1.2.146 or older the key is read by nothing, so rc134 changes nothing there.
+- **Install order:** rc134 as an upgrade over rc133, BEFORE (or in the same window as) ERP-Epicor 1.2.147. Installed
+  after ERP-Epicor 1.2.147 instead, the Bench tenant has no Product Group picker and no group refusals between the two
+  installs. Partial Fulfillment and BenchDogs-UAT-Config unchanged. No Quick Repair for this package: its install
+  clears the vardefs and rebuilds the Products extensions and metadata itself; reload the browser tab after it.
+  ERP-Epicor 1.2.147 then needs its own Quick Repair and Rebuild (its release notes).
+- **What the live check must show** (on staging, after both installs, on a fresh Advanced Quote): add a new product
+  (a name not in the catalog): the "Choose a Product Group" dropdown is under the product while the line is edited;
+  Save with none picked is refused naming the Product Group; out of edit the red badge shows; Send to Estimation is
+  refused with "A new product has no Product Group". Pick a group: the line saves, the chip shows the group, and
+  the quote goes to estimation. Admin > Studio > Quoted Line Items > Fields > Category opens and saves as before.
+- **Tests** (committed first, red on rc127; carried onto rc133).
+  - `scripts/tests/test_product_group_picker_switch.py` (new, 5 tests): the file ships with an `_override` name; it
+    sets the key to the boolean `true` on `category_id`; every stock key of the field is unchanged; no other field or
+    module is touched; the file is that one assignment. Red on rc133: 5 of 5 (no file).
+  - `scripts/tests/test_g280_minimal_footprint.py`: the new file is in the kept list, with its reason. Red on rc133:
+    the source tree case (the list names a file the package did not ship).
+  - ERP-Epicor's own suite (erp-integration-sugar, 1.2.147) holds a copy of this file and runs it through Sugar's own
+    Sidecar: the property reaches `app.metadata`, and its picker and refusals answer to it both ways.
+- **Not proven here:** anything on a tenant. The live read after install is in the hand-back.
+
 # 0.9.46-rc133 — each relationship has a link on both modules, so the relates save and read back
 
 rc133 = rc132 + one fix. rc132 registered the relationships (the link POST answered 200) but the relates read back

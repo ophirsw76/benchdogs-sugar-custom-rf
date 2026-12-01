@@ -236,6 +236,14 @@ and the package ships no module of its own.
 > uninstall gives the stock captions and the stock grid back. ERP-Core's own `LBL_ERP_PRODUCT_GROUP` (the new
 > product's group picker in the name cell) is left as it is.
 
+> **Grown by the Product Group switch (0.9.46-rc128)** (the owner's ruling of 2026-12-01: the new-product Product
+> Group picker is off in ERP-Core, "since it benchdogs specfic fiedl", and on only with this package; one switch
+> approved). From ERP-Epicor 1.2.147 the picker and its refusals are off unless the switch is set:
+>
+> | Path | What it is | Why it is here and not in core |
+> |---|---|---|
+> | `custom/Extension/modules/Products/Ext/Vardefs/_override_bd_product_group_picker.php` | one key on the stock `Products.category_id` definition, `erp_product_group_picker` set to `true`. ERP-Epicor's `ErpNewProductLine` reads it from the line's field definitions, ERP-Core's `quote-data-relate` and `quote-data-editablelistbutton` fields from the module metadata. With it, a new-product line (no catalog part) keeps ERP-Core's Product Group dropdown under the product, its chip and red badge, and ERP-Epicor keeps refusing such a line saved, or a quote sent to estimation, with no group: exactly what rc127 had. No field, column, list or setting is added; the stock field's other keys are untouched. `_override` so it merges after a fragment that sets the whole field. An ERP-Epicor older than 1.2.147 never reads the key, so the file changes nothing there | ERP-Core turned the picker off for every other customer |
+
 > **Grown by the quote line Product column width, and the Cust. Group rule widened (0.9.46-rc120)** (two Bench Dogs
 > UAT asks; no field, label or list is added; the quote's Due date also moves next to Expires Date, see the
 > `BdFieldPlacement` row above).
