@@ -296,6 +296,12 @@ KEPT = {
         "rc116: the quoted line item's Category / Category Name read 'Product Group' (existing keys, en_us)",
     "custom/Extension/modules/ProductTemplates/Ext/Language/_override_en_us.bd_product_group.php":
         "rc116: the product's Category / Category Name / list Category read 'Product Group' (existing keys, en_us)",
+    # rc128: the owner's ruling of 2026-12-01 ("off on core since it benchdogs specfic fiedl"): ERP-Epicor 1.2.147
+    # turns ERP-Core's new-product Product Group picker and its refusals off unless a package sets one switch, the
+    # approved one, a property on the stock category_id. No field, column or setting is added.
+    "custom/Extension/modules/Products/Ext/Vardefs/_override_bd_product_group_picker.php":
+        "rc128: category_id's erp_product_group_picker set to true, so the Product Group picker and its refusals "
+        "stay on here (one key on a stock field, merged last)",
     # rc117: the owner's request from the Bench Dogs UAT call (2026-10-26): the Product Catalog shows the Kinetic part
     # number. No field: the stored mft_part_num, drawn as a column; ERP-Core already makes it a quick-search field.
     "custom/Extension/modules/ProductTemplates/Ext/clients/base/views/list/bd_part_number_column.php":
