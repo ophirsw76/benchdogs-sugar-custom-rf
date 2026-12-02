@@ -236,7 +236,7 @@ and the package ships no module of its own.
 > uninstall gives the stock captions and the stock grid back. ERP-Core's own `LBL_ERP_PRODUCT_GROUP` (the new
 > product's group picker in the name cell) is left as it is.
 
-> **Grown by the Product Group switch (0.9.46-rc128)** (the owner's ruling of 2026-12-01: the new-product Product
+> **Grown by the Product Group switch (0.9.46-rc134)** (the owner's ruling of 2026-12-01: the new-product Product
 > Group picker is off in ERP-Core, "since it benchdogs specfic fiedl", and on only with this package; one switch
 > approved). From ERP-Epicor 1.2.147 the picker and its refusals are off unless the switch is set:
 >
