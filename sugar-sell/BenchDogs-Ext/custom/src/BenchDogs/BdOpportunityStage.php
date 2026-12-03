@@ -6,17 +6,7 @@ use BeanFactory;
 use Sugarcrm\Sugarcrm\custom\Erp\OpportunityCloseAmountDecision;
 use Throwable;
 
-/**
- * An Opportunity's sales stage follows its primary quote's stage. When a save changes the stage of the quote that is
- * its Opportunity's primary, the Opportunity moves to the stage the map below gives, forward or back, with the
- * probability the tenant's sales_probability_dom gives that stage; Sugar's formula then recalculates Likely from it.
- * Every save path runs it: a seller's save and the integration's REST writes alike.
- *
- * Left alone: a quote that is not its Opportunity's primary, a won or lost Opportunity, an Opportunity already at the
- * stage, and the stages an order puts a quote in (Partially Fulfilled, Closed Accepted, Closed Lost), which Partial
- * Fulfillment and ERP-Core move the Opportunity for. A read that fails, or a link that names no single Opportunity,
- * moves nothing and never fails the quote's save.
- */
+/** The customer's rule: an Opportunity's stage follows its primary quote's stage, both ways, except won or lost deals. */
 class BdOpportunityStage
 {
     /** The customer's map: quote_stage_dom key => sales_stage_dom key, in the quote's own order. */
@@ -131,12 +121,7 @@ class BdOpportunityStage
         return self::MOVED;
     }
 
-    /**
-     * The stage this save stored, when it really changed the quote's stage: an update whose dataChanges hold the stage
-     * with a known, non-blank stage before it. A create, and a save of a bean never read back, report every field with
-     * no stage before; neither is a change to follow. After the save Sugar has already copied the new values into
-     * fetched_row, so dataChanges is the only record of the stage before it.
-     */
+    /** After the save only dataChanges still holds the stage before it, so an update with a known old stage is the only change to follow. */
     private static function changedStage(array $arguments): ?string
     {
         if (($arguments['isUpdate'] ?? false) !== true) {
