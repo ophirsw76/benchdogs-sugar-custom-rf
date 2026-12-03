@@ -88,7 +88,7 @@ ADMIN_STAGE = ("Design Review", "Design Review")
 BEFORE_PRICED_STAGES = [(key, label) for key, label in TABLE_STAGES if key != "Priced"]
 BEFORE_PRICED_PROBABILITIES = [(key, p) for key, p in TABLE_PROBABILITIES if key != "Priced"]
 #: The customer's list as read on their staging and production Sugars on 2026-12-03
-#: (evidence STAGE-LISTS-SANDBOX-PRODUCTION.md), written out by hand: Prototype Ordered
+#: (identical on both), written out by hand: Prototype Ordered
 #: relabelled Confirmed, Priced at 25 and Quote Delivered at 30.
 CUSTOMER_STAGES = [
     ("Prospecting", "Qualifying_Designing"), ("Estimating", "Estimating"), ("Priced", "Priced"),
