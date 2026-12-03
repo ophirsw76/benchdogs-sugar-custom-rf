@@ -398,6 +398,14 @@ KEPT = {
         "(a module client file, served with the metadata: no Quick Repair)",
     "custom/modules/Opportunities/clients/base/views/bd-account-owner/bd-account-owner.js":
         "rc121: the same controller for the Opportunities create form",
+    # rc135: the customer's rule (2026-12-03): an Opportunity's sales stage follows its primary quote's stage through
+    # their eight-row map, both ways, so they can retire the other package's hook that does it today. A hook and its
+    # class; no field, column or setting. (Priced joins the stage list and style files above, no new file.)
+    "custom/src/BenchDogs/BdOpportunityStage.php":
+        "rc135: the Opportunity follows its primary quote's stage (the customer's eight-row map, both ways; never a "
+        "won or lost deal; the three order stages left to Partial Fulfillment and ERP-Core)",
+    "custom/Extension/modules/Quotes/Ext/LogicHooks/bd_opportunity_stage.php":
+        "rc135: the after_save hook on Quotes that runs it, after ERP-Core's amount refresh",
 }
 
 ONEOFF = ("the one-off ONEOFF-RetireBdResidue deleted it (🔒 1521) until 🔒2173b "
