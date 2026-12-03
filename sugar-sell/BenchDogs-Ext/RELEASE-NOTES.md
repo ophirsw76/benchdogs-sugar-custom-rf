@@ -49,8 +49,9 @@ rc135 = rc134 + one hook and its class, and one stage (Priced) with its style. N
 - **Install order:** rc135 as an upgrade over rc134, or over rc133 (it carries rc134's Product Group switch, and
   rc134's note on installing it before or with ERP-Epicor 1.2.147 applies). No new
   dependency: ERP-Epicor >= 1.2.4 already carries ERP-Core's `OpportunityCloseAmountDecision`. No Quick Repair for this
-  package: its install rebuilds the logic hooks and languages itself; reload the browser tab after it. Then the
-  other package's version without its stage hook can be installed.
+  package, as for rc121's hook and rc126's stage list: Module Loader's install rebuilds the extensions (the logic hook
+  and the languages) before post_execute runs; reload the browser tab after it. Then the other package's version
+  without its stage hook can be installed.
 - **What the live check must show** (on staging, a fresh Advanced Quote as the primary quote of a fresh Opportunity):
   Draft -> In Estimating -> Priced -> Delivered -> Negotiation -> On Hold -> Verbal Commit -> Confirmed each moves the
   Opportunity to the mapped stage and probability; Negotiation -> Delivered moves it back to Quote Delivered at 30;
