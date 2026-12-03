@@ -190,10 +190,10 @@ MIN_CHECKS = {
     # floor ~15% under. rc123: 34 (+6: section Q, a quote's top Account Name when no billing account is set, the
     # billing account deciding when both are, and the controls); floor ~15% under.
     "bd_account_owner_test.php": 29,
-    # rc135: 52 checks at 2026-12-03 (the registration, the eight rows and their cascade, both ways, the primary
+    # rc135: 61 checks at 2026-12-03 (the registration, the eight rows and their cascade, both ways, the primary
     # quote only, closed deals, the order stages, the tenant's probabilities, real stage changes only, no write when
     # already there, failed reads, the log); floor ~15% under.
-    "bd_opportunity_stage_test.php": 44,
+    "bd_opportunity_stage_test.php": 52,
 }
 #: bd_adm_rules_test.php's second run has no ErpQuoteFacts and is meant to be
 #: tiny: an older ERP-Epicor skips the defaults and never fails a save.
